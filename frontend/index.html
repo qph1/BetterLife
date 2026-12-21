@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#11130f" />
+  <meta name="description" content="Маленькие привычки — большие перемены. Твой личный трекер заботы о себе." />
+  <title>Better Life — твой ритм</title>
+  <link rel="icon" type="image/png" href="better-life-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#today" aria-label="Better Life"><img class="brand-icon" src="better-life-mark.png" alt="" /><span>better<span class="brand-accent">life</span></span></a>
+      <button class="profile" id="profileButton" aria-label="Профиль"><span class="profile-letter">Я</span><span class="online-dot"></span></button>
+    </header>
+
+    <section class="page" id="todayPage">
+      <div class="welcome-row"><div><div class="eyebrow" id="greeting">ХОРОШИЙ ДЕНЬ НАЧИНАЕТСЯ</div><h1 id="welcomeTitle">Привет, <span>ты.</span></h1></div><div class="sun-icon">☀</div></div>
+      <p class="lead">Не нужно менять всё сразу.<br>Достаточно одного маленького шага.</p>
+
+      <div class="week-strip" id="weekStrip" aria-label="Дни недели"></div>
+
+      <section class="hero-card" aria-live="polite">
+        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+        <div class="hero-top"><span class="hero-label"><span class="live-dot"></span> ТВОЙ ПРОГРЕСС</span><span class="hero-date" id="heroDate"></span></div>
+        <div class="hero-main"><div><div class="hero-count"><span id="doneCount">0</span><span class="slash">/</span><span id="totalCount">0</span></div><div class="hero-caption" id="progressHint">Всё начинается с одного раза</div></div><div class="ring" id="progressRing" role="img" aria-label="Прогресс за день"><span id="progressPercent">0%</span></div></div>
+        <div class="hero-bottom"><span>🔥 <b id="streakCount">0</b> дней подряд</span><span id="motivation">Твой темп — правильный</span></div>
+      </section>
+
+      <div class="section-heading"><div><div class="eyebrow">ТВОЙ ПЛАН</div><h2>На сегодня</h2></div><button class="icon-button" id="addHabit" aria-label="Добавить привычку">＋</button></div>
+      <div id="todayHabitList" class="habit-list"></div>
+      <button class="text-action" data-go="habits">Все привычки <span>→</span></button>
+      <aside class="note-card"><span class="note-spark">✦</span><div><div class="note-title">Напоминание себе</div><p>«Прогресс — это не идеальная серия. Это каждый раз, когда ты возвращаешься.»</p></div></aside>
+    </section>
+
+    <section class="page hidden" id="habitsPage">
+      <div class="page-intro"><div class="eyebrow">ТВОИ МАЛЕНЬКИЕ ПОБЕДЫ</div><h1>Привычки<span class="title-dot">.</span></h1><p class="lead">Создай свой ритм. Остальное приложится.</p></div>
+      <div class="manage-summary"><span class="summary-icon">✳</span><div><b id="manageCount">0 привычек</b><span>В твоём личном плане</span></div><button class="small-add" id="addHabitSecondary" aria-label="Добавить привычку">＋</button></div>
+      <div class="section-heading compact-heading"><div><div class="eyebrow">НАСТРОЙ СВОЙ ДЕНЬ</div><h2>Мой план</h2></div></div>
+      <div id="manageHabitList" class="manage-list"></div>
+      <div class="tip-card"><span>💡</span><p><b>Начни с малого.</b> Одна привычка, которую ты правда выполняешь, лучше десяти идеальных планов.</p></div>
+    </section>
+
+    <section class="page hidden" id="statsPage">
+      <div class="page-intro"><div class="eyebrow">ТЫ ДВИЖЕШЬСЯ ВПЕРЁД</div><h1>Твой путь<span class="title-dot">.</span></h1><p class="lead">Каждый отмеченный день — уже результат.</p></div>
+      <div class="stats-hero"><div><span class="eyebrow">ЗА ПОСЛЕДНИЕ 7 ДНЕЙ</span><div class="stats-big"><span id="weekDone">0</span><small>выполнений</small></div></div><div class="stats-badge">↗ <span id="weekRate">0%</span></div><div class="chart" id="weekChart" aria-label="Выполненные привычки за неделю"></div></div>
+      <div class="stat-grid"><div class="stat-card"><span class="stat-emoji">🔥</span><b id="bestStreak">0</b><span>дней серия</span></div><div class="stat-card"><span class="stat-emoji">✓</span><b id="allTimeDone">0</b><span>маленьких побед</span></div></div>
+      <div class="section-heading compact-heading"><div><div class="eyebrow">ПОСЛЕДНИЕ ДНИ</div><h2>История</h2></div></div>
+      <div id="historyList" class="history-list"></div>
+      <div class="encourage-card"><span>🌱</span><div><b>Расти в своём темпе</b><p>История нужна, чтобы видеть путь — не оценивать себя.</p></div></div>
+    </section>
+
+    <nav class="tabbar" aria-label="Навигация">
+      <button class="tab active" data-tab="today"><span class="tab-icon">◷</span><span>Сегодня</span></button>
+      <button class="tab" data-tab="habits"><span class="tab-icon">✳</span><span>Привычки</span></button>
+      <button class="tab" data-tab="stats"><span class="tab-icon">▥</span><span>Статистика</span></button>
+    </nav>
+  </main>
+
+  <dialog id="habitDialog" class="sheet-dialog">
+    <form id="habitForm">
+      <div class="dialog-handle"></div><div class="dialog-head"><div><div class="eyebrow">ЕЩЁ ОДИН ШАГ</div><h2 id="dialogTitle">Новая привычка</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="Закрыть">×</button></div>
+      <label for="habitName">Что хочешь делать?</label><input id="habitName" maxlength="40" placeholder="Например, выйти на прогулку" required />
+      <label>Выбери настроение</label><div id="emojiPicker" class="emoji-picker"></div>
+      <label for="habitCategory">Сфера жизни</label><select id="habitCategory"><option value="Забота о себе">Забота о себе</option><option value="Движение">Движение</option><option value="Развитие">Развитие</option><option value="Осознанность">Осознанность</option><option value="Мой ритм">Мой ритм</option></select>
+      <input type="hidden" id="habitEmoji" value="✨" /><button class="submit-button" id="submitHabit" type="submit">Добавить в мой план <span>→</span></button>
+      <button class="delete-button hidden" id="deleteHabit" type="button">Удалить привычку</button>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
