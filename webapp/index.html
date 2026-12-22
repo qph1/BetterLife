@@ -6,18 +6,26 @@
   <meta name="theme-color" content="#11130f" />
   <meta name="description" content="Маленькие привычки — большие перемены. Твой личный трекер заботы о себе." />
   <title>Better Life — твой ритм</title>
-  <link rel="icon" type="image/png" href="better-life-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .brand-mark{display:grid;place-items:center;width:29px;height:29px;border-radius:10px;background:var(--accent);color:var(--ink);font-size:17px;line-height:1;transform:rotate(-8deg)}
+    .manage-filters,.stats-periods{display:flex;gap:5px;padding:3px;border:1px solid var(--line);border-radius:11px;background:#151813}.filter-button,.period-button{border:0;border-radius:8px;padding:6px 8px;background:transparent;color:var(--muted);font:700 9px "DM Sans",sans-serif;cursor:pointer}.filter-button.active,.period-button.active{background:#303a22;color:var(--accent)}.stats-periods{width:max-content;margin:0 0 10px}
+    .quantity-fields{margin-top:0}.inline-fields{display:grid;grid-template-columns:1fr 1.7fr;gap:8px}.weekday-picker{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:8px}.weekday-choice{position:relative;margin:0!important}.weekday-choice input{position:absolute;opacity:0;pointer-events:none}.weekday-choice span{display:grid;place-items:center;height:34px;border:1px solid #363c30;border-radius:9px;background:#22251e;color:var(--muted);font-size:10px;cursor:pointer}.weekday-choice input:checked+span{border-color:var(--accent);background:#303a22;color:var(--accent);font-weight:800}
+    .archive-button{align-self:flex-end;margin:0 9px 9px;padding:6px 8px;border:1px solid #3d4932;border-radius:9px;background:#242b1d;color:var(--accent);font-size:9px;font-weight:700;cursor:pointer}.manage-list .habit-card{flex-wrap:wrap}.manage-list .habit-toggle{width:calc(100% - 45px)}.quantity-input{width:calc(100% - 24px);height:34px;margin:0 12px 10px;padding:0 10px;border:1px solid #3d4932;border-radius:10px;background:#11130f;color:var(--text);font:700 11px "DM Sans",sans-serif}.quantity-input:focus{border-color:var(--accent);outline:none}
+    .habit-stats-list{display:grid;gap:8px}.habit-stat-row{display:flex;align-items:center;gap:10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.habit-stat-icon{display:grid;place-items:center;flex:none;width:35px;height:35px;border-radius:11px;background:#252a21;font-size:18px}.habit-stat-copy{display:grid;gap:4px;min-width:0;flex:1}.habit-stat-copy b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:11px}.habit-stat-copy small{color:var(--muted);font-size:9px}.habit-stat-progress{height:4px;border-radius:4px;background:#30342b;overflow:hidden}.habit-stat-progress i{display:block;height:100%;border-radius:4px;background:var(--accent)}.compact-empty{padding:18px}
+    .dialog-copy{margin:-8px 0 17px;color:var(--muted);font-size:12px;line-height:1.55}.onboarding-dialog{padding-top:13px}.onboarding-art{display:grid;place-items:center;width:64px;height:64px;margin:0 auto 15px;border-radius:22px;background:#303a22;font-size:34px}.quick-habits{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.quick-habit{display:grid;justify-items:center;gap:6px;padding:11px 4px;border:1px solid #363c30;border-radius:13px;background:#22251e;color:var(--text);font-size:21px;cursor:pointer}.quick-habit span{font-size:9px;color:var(--muted)}.quick-habit:hover{border-color:var(--accent)}.skip-button{display:block;width:100%;margin-top:12px;border:0;background:transparent;color:var(--muted);font:600 10px "DM Sans",sans-serif;cursor:pointer}
+    .settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.settings-row div{display:grid;gap:4px}.settings-row b{font-size:12px}.settings-row small{color:var(--muted);font-size:10px}.switch{margin:0!important}.switch input{position:absolute;opacity:0}.switch span{display:block;position:relative;width:42px;height:24px;border-radius:20px;background:#343a2f;cursor:pointer;transition:.2s}.switch span:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#a5ab9b;transition:.2s}.switch input:checked+span{background:#526737}.switch input:checked+span:after{left:21px;background:var(--accent)}.settings-note{margin-top:15px;padding:11px;border-radius:11px;background:#22281d;color:var(--muted);font-size:10px;line-height:1.5}
+  </style>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script defer src="app.js"></script>
 </head>
 <body>
   <main class="app">
     <header class="topbar">
-      <a class="brand" href="#today" aria-label="Better Life"><img class="brand-icon" src="better-life-mark.png" alt="" /><span>better<span class="brand-accent">life</span></span></a>
+      <a class="brand" href="#today" aria-label="Better Life"><span class="brand-mark" aria-hidden="true">✦</span><span>better<span class="brand-accent">life</span></span></a>
       <button class="profile" id="profileButton" aria-label="Профиль"><span class="profile-letter">Я</span><span class="online-dot"></span></button>
     </header>
 
@@ -43,15 +51,18 @@
     <section class="page hidden" id="habitsPage">
       <div class="page-intro"><div class="eyebrow">ТВОИ МАЛЕНЬКИЕ ПОБЕДЫ</div><h1>Привычки<span class="title-dot">.</span></h1><p class="lead">Создай свой ритм. Остальное приложится.</p></div>
       <div class="manage-summary"><span class="summary-icon">✳</span><div><b id="manageCount">0 привычек</b><span>В твоём личном плане</span></div><button class="small-add" id="addHabitSecondary" aria-label="Добавить привычку">＋</button></div>
-      <div class="section-heading compact-heading"><div><div class="eyebrow">НАСТРОЙ СВОЙ ДЕНЬ</div><h2>Мой план</h2></div></div>
+      <div class="section-heading compact-heading"><div><div class="eyebrow">НАСТРОЙ СВОЙ ДЕНЬ</div><h2>Мой план</h2></div><div class="manage-filters" role="tablist" aria-label="Фильтр привычек"><button class="filter-button active" type="button" data-filter="active">Активные</button><button class="filter-button" type="button" data-filter="archived">Архив</button></div></div>
       <div id="manageHabitList" class="manage-list"></div>
       <div class="tip-card"><span>💡</span><p><b>Начни с малого.</b> Одна привычка, которую ты правда выполняешь, лучше десяти идеальных планов.</p></div>
     </section>
 
     <section class="page hidden" id="statsPage">
       <div class="page-intro"><div class="eyebrow">ТЫ ДВИЖЕШЬСЯ ВПЕРЁД</div><h1>Твой путь<span class="title-dot">.</span></h1><p class="lead">Каждый отмеченный день — уже результат.</p></div>
-      <div class="stats-hero"><div><span class="eyebrow">ЗА ПОСЛЕДНИЕ 7 ДНЕЙ</span><div class="stats-big"><span id="weekDone">0</span><small>выполнений</small></div></div><div class="stats-badge">↗ <span id="weekRate">0%</span></div><div class="chart" id="weekChart" aria-label="Выполненные привычки за неделю"></div></div>
+      <div class="stats-periods" role="tablist" aria-label="Период статистики"><button class="period-button active" type="button" data-period="7">7 дней</button><button class="period-button" type="button" data-period="30">30 дней</button><button class="period-button" type="button" data-period="90">90 дней</button></div>
+      <div class="stats-hero"><div><span class="eyebrow" id="statsPeriodLabel">ЗА ПОСЛЕДНИЕ 7 ДНЕЙ</span><div class="stats-big"><span id="weekDone">0</span><small>выполнений</small></div></div><div class="stats-badge">↗ <span id="weekRate">0%</span></div><div class="chart" id="weekChart" aria-label="Выполненные привычки за период"></div></div>
       <div class="stat-grid"><div class="stat-card"><span class="stat-emoji">🔥</span><b id="bestStreak">0</b><span>дней серия</span></div><div class="stat-card"><span class="stat-emoji">✓</span><b id="allTimeDone">0</b><span>маленьких побед</span></div></div>
+      <div class="section-heading compact-heading"><div><div class="eyebrow">ПО КАЖДОЙ ПРИВЫЧКЕ</div><h2>Мой прогресс</h2></div></div>
+      <div id="habitStatsList" class="habit-stats-list"></div>
       <div class="section-heading compact-heading"><div><div class="eyebrow">ПОСЛЕДНИЕ ДНИ</div><h2>История</h2></div></div>
       <div id="historyList" class="history-list"></div>
       <div class="encourage-card"><span>🌱</span><div><b>Расти в своём темпе</b><p>История нужна, чтобы видеть путь — не оценивать себя.</p></div></div>
@@ -70,9 +81,26 @@
       <label for="habitName">Что хочешь делать?</label><input id="habitName" maxlength="40" placeholder="Например, выйти на прогулку" required />
       <label>Выбери настроение</label><div id="emojiPicker" class="emoji-picker"></div>
       <label for="habitCategory">Сфера жизни</label><select id="habitCategory"><option value="Забота о себе">Забота о себе</option><option value="Движение">Движение</option><option value="Развитие">Развитие</option><option value="Осознанность">Осознанность</option><option value="Мой ритм">Мой ритм</option></select>
+      <label for="habitType">Как отмечать прогресс?</label><select id="habitType"><option value="boolean">Одной отметкой</option><option value="quantity">Числом</option></select>
+      <div class="quantity-fields hidden" id="quantityFields"><label for="habitTarget">Цель на день</label><div class="inline-fields"><input id="habitTarget" type="number" min="1" max="999" value="1" /><input id="habitUnit" maxlength="12" placeholder="раз / стаканов" /></div></div>
+      <label for="habitSchedule">Расписание</label><select id="habitSchedule"><option value="daily">Каждый день</option><option value="weekdays">По будням</option><option value="custom">Выбранные дни</option></select>
+      <div class="weekday-picker hidden" id="weekdayPicker" aria-label="Дни привычки"></div>
       <input type="hidden" id="habitEmoji" value="✨" /><button class="submit-button" id="submitHabit" type="submit">Добавить в мой план <span>→</span></button>
       <button class="delete-button hidden" id="deleteHabit" type="button">Удалить привычку</button>
     </form>
+  </dialog>
+  <dialog id="onboardingDialog" class="sheet-dialog onboarding-dialog">
+    <div class="dialog-handle"></div><div class="onboarding-art" aria-hidden="true">🌱</div><div class="dialog-head"><div><div class="eyebrow">ДОБРО ПОЖАЛОВАТЬ</div><h2>Начнём с малого?</h2></div></div>
+    <p class="dialog-copy">BetterLife помогает замечать маленькие действия, из которых складывается твой ритм. Выбери одну привычку или создай свою.</p>
+    <div class="quick-habits"><button type="button" class="quick-habit" data-quick-habit="Стакан воды после пробуждения|💧|Забота о себе">💧<span>Вода утром</span></button><button type="button" class="quick-habit" data-quick-habit="Немного пройтись|🚶|Движение">🚶<span>Прогулка</span></button><button type="button" class="quick-habit" data-quick-habit="Почитать 10 минут|📖|Развитие">📖<span>Чтение</span></button></div>
+    <button class="submit-button" id="onboardingCustom" type="button">Создать свою привычку <span>→</span></button><button class="skip-button" id="skipOnboarding" type="button">Пропустить и посмотреть приложение</button>
+  </dialog>
+  <dialog id="settingsDialog" class="sheet-dialog">
+    <div class="dialog-handle"></div><div class="dialog-head"><div><div class="eyebrow">ТВОЙ РИТМ</div><h2>Настройки</h2></div><button type="button" class="close-button" id="closeSettings" aria-label="Закрыть">×</button></div>
+    <div class="settings-row"><div><b>Напоминания</b><small>Подготовка к уведомлениям Telegram</small></div><label class="switch"><input id="remindersEnabled" type="checkbox" /><span></span></label></div>
+    <label for="reminderTime">Время напоминания</label><input id="reminderTime" type="time" value="09:00" />
+    <div class="settings-note">Пока напоминания сохраняются локально. После подключения FastAPI и бота здесь появится отправка уведомлений в Telegram.</div>
+    <button class="submit-button" id="saveSettings" type="button">Сохранить настройки <span>✓</span></button>
   </dialog>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
